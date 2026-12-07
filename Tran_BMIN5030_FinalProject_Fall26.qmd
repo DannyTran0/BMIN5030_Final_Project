@@ -1,6 +1,6 @@
 ---
 title: "A biomedical analysis on the impact of smoking as a cause of periodontal disease"
-subtitle: "BMIN5030 Final Project"
+subtitle: "Fall 2026 - BMIN5030 Final Project"
 author: "Danny Tran"
 format: html
 editor: visual
@@ -12,17 +12,17 @@ embed-resources: true
 
 ## Overview {#sec-overview}
 
-Tobacco usage has been found to be linked to numerous medical diseases and conditions, one of which is poor oral health \[[1](https://www.fda.gov/tobacco-products/health-effects-tobacco-use/how-tobacco-use-affects-oral-health)\]. The primary objective of this project is to explore the potential association that smoking has on periodontal disease among adults. It will include tobacco use trends in Philadelphia to highlight public health awareness at the local level. The data that will be used for this project comes from a 2011-12 NHANES database on the periodontic aspect of oral health through the R package “ForCausality”.
+Tobacco usage has been found to be linked to numerous medical diseases and conditions, one of which is poor oral health \[[1](https://www.fda.gov/tobacco-products/health-effects-tobacco-use/how-tobacco-use-affects-oral-health)\]. The primary objective of this project is to explore the potential association that smoking has on periodontal disease among adults. It will include tobacco use trends in Philadelphia to highlight public health awareness at the local level. The data that will be used for this project comes from a 2011-12 NHANES database on the periodontic aspect of oral health through the R package `ForCausality`.
 
-Dr. Kei Katsura, a Post Doc at CHOP, and Dr. Mohammad Abukar, a professor at Temple University Dental School, were both consulted to aid with identifying potential topics and the types of analyses to be done with the dataset. I also learned a great deal about how secondhand inhalation of smoking can cause an increased risk in oral health problems.
+Dr. Kei Katsura, a Post Doc at CHOP, and Dr. Mohammad Abukar, a professor at Temple University School of Dentistry, were both consulted to aid with identifying potential topics and the types of analyses to be done with the dataset. I also learned a great deal about how secondhand inhalation of smoking can cause an increased risk in oral health problems.
 
 Repo Link: <https://github.com/DannyTran0/BMIN5030_Final_Project>
 
 ## Introduction {#sec-introduction}
 
-Periodontal disease is a broad condition where bacterial infections and/or inflammatory responses affect gum and bone tissues surrounding and supporting teeth \[[2](https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html)\]. While it can be preventable, it can be destructive if left untreated \[[2](https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html)\]. There are numerous factors that can cause periodontal disease, but this project will focus on the use of tobacco in smoking. Due to the nature of tobacco being burned while smoking, it has been linked to negatively impacting oral health among other health complications \[[1](https://www.fda.gov/tobacco-products/health-effects-tobacco-use/how-tobacco-use-affects-oral-health)\]. Non-smokers are also affected through secondhand smoke exposure which increases risk of health complications especially among children and the elderly \[[3](https://www.cdc.gov/tobacco/about/index.html)\]. 
+Periodontal disease is a broad condition where bacterial infections and/or inflammatory responses affect gum and bone tissues surrounding and supporting teeth \[[2](https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html)\]. While it can be preventable, it can be destructive if left untreated \[[2](https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html)\]. There are numerous factors that can cause periodontal disease, but this project will focus on the use of tobacco in smoking. Due to chemicals that burned tobacco releases during smoking, it has been linked to negatively impacting oral health among other health complications \[[1](https://www.fda.gov/tobacco-products/health-effects-tobacco-use/how-tobacco-use-affects-oral-health)\]. Non-smokers are also affected through secondhand smoke exposure which increases risk of health complications especially among children and the elderly \[[3](https://www.cdc.gov/tobacco/about/index.html)\].
 
-Despite trends in the smoking rate decreasing nationally between 2012-2022 among adults, Philadelphia has consistently remained above the national rate \[[4](https://www.phila.gov/media/20250114150429/CHARTe9v2a_Tobacco-Trends.pdf)\]. Public health support and resources are needed to educate the residents on the dangers of smoking. In turn, smokers would be able to find the help needed to quit smoking.
+Despite trends in the smoking rate decreasing nationally between 2012-2022 among adults, Philadelphia has consistently remained above the national rate, only reaching the national average of 14% in 2022 \[[4](https://www.phila.gov/media/20250114150429/CHARTe9v2a_Tobacco-Trends.pdf)\]. Public health support and resources are needed to educate the residents on the dangers of smoking. In turn, smokers would be able to find the help needed to quit smoking.
 
 This project aims to explore the potential association between smoking and periodontal disease measurements among adults. In particular, it will explore how various demographic factors and the number of cigarettes smoked per day is correlated with causing periodontal disease. This is where the National Health and Nutrition Examination Survey (NHANES) data for 2011-12 comes into play to aid with the analysis. Additionally, it will examine tobacco use in Philadelphia to provide context on the local level with public health.
 
@@ -112,7 +112,7 @@ head(periodontal.data)
 
 #### Upload of Census Tract Data and Consolidation with Periodontal-Smoking Data
 
-For the 2014 and 2017 census-tract data, it will be loaded in through a GitHub link from the data uploaded onto the repository. The data contains a lot of unnecessary data and will have to be filtered to contain data on smoking prevalence ("CSMOKING_CrudePrev") only in the city of Philadelphia. Census tract data such as FIPS code ("TractFIPS") will also be used for selected.
+For the 2014 and 2017 census-tract data, it will be loaded in through a GitHub link from the data uploaded onto the repository. The data contains a lot of unnecessary data and will have to be filtered to only contain data on smoking prevalence ("CSMOKING_CrudePrev") only in the city of Philadelphia. Census tract data such as FIPS code ("TractFIPS") will also be used.
 
 The "tracts" function from the `tigris` package is utilized to select and load in the geospatial coordinates ("GEOID" and "geometry" variables) for Philadelphia from 2014 and 2017, respectively. The smoking prevalence and geospatial coordinate data is merged by using the GEOID/TractFIPS data.
 
@@ -173,7 +173,7 @@ philly.smoking.2017<-smoking.data.2017 |>
                            width = 11)) |>
   select(StateAbbr,PlaceName,TractFIPS,CSMOKING_CrudePrev)
   
-##Checks that everything has been correctly done
+#Checks that everything has been correctly done
 head(philly.smoking.2017)
 dim(philly.smoking.2017)
 ```
@@ -231,6 +231,7 @@ ggplot(smoker.gender,aes(x=gender,fill=smoker.status))+
 #Creates a bar plot visualizing a participant's smoker status based on age
 smoker.age<-select(periodontal.data,age,smoker.status) |>
   dplyr::filter(!is.na(age)) #Filters out missing data
+
 #Creates a bar plot visualizing a participant's smoker status based on their age
 ggplot(smoker.age,aes(x=age,fill=smoker.status))+
   geom_bar()+
@@ -240,6 +241,7 @@ ggplot(smoker.age,aes(x=age,fill=smoker.status))+
 
 #Creates a bar plot visualizing a participant's smoker status based on race
 smoker.race<-select(periodontal.data,race,smoker.status)
+
 #Creates a bar plot visualizing a participant's smoker status based on race
 ggplot(smoker.race,aes(x=race,fill=smoker.status))+
   geom_bar()+
@@ -249,6 +251,7 @@ ggplot(smoker.race,aes(x=race,fill=smoker.status))+
 
 #Creates a bar plot visualizing a participant's smoker status based on education
 smoker.education<-select(periodontal.data,education,smoker.status)
+
 #Creates a bar plot visualizing a participant's smoker status based on their education
 ggplot(smoker.education,aes(x=education,fill=smoker.status))+
   geom_bar()+
@@ -257,9 +260,9 @@ ggplot(smoker.education,aes(x=education,fill=smoker.status))+
   theme(plot.title=element_text(hjust=0.5))
 ```
 
-Visually speaking, all of the bar plots appears to shows an approximate even split between current smokers and non-smokers for each of the demographic variables. This falls in line with how the data was initially structured by the CDC by pairing a smoker and non-smoker together while preparing for analysis. For each of the demographic variables, more men were found to be smokers compared to women. In terms of age, a decrease with the number of smokers and non-smokers with age were observed. For race, participants who were labelled as "Other" vastly outnumbered African American participants 3 to 1 in terms of smoking status. Lastly, there shows an increase in the number of smokers in terms of education for the most part with a sharp decrease with participants who have gone to college.
+Visually speaking, all of the bar plots appear to shows an approximate even split between current smokers and non-smokers for each of the demographic variables. This falls in line with how the data was initially structured by the CDC by pairing a smoker and non-smoker together while preparing for analysis. For each of the demographic variables, more men were found to be smokers compared to women. In terms of age, a decrease with the number of smokers and non-smokers with age were observed. For race, participants who were labelled as "Other" vastly outnumbered African American participants 3 to 1 in terms of smoking status. Lastly, there shows an increase in the number of smokers in terms of education for the most part with a sharp decrease with participants who have gone to college.
 
-Next, the number of detected and non-detected periodontal disease measurements were plotted on a violin plot with the participant's smoker status. The measurement for determining if periodontal disease is detected is through the 6-site periodontal charting. The process involves a thin dental probe measuring the depth of gum pockets around each tooth and if it measures to be approximately 4 mm or longer, that indicates the onset of periodontal disease \[5\].
+Next, the number of detected and non-detected periodontal disease measurements were plotted on a violin plot with the participant's smoker status. The measurement for determining if periodontal disease is detected is through the 6-site periodontal charting. The process involves a thin dental probe measuring the depth of gum pockets around each tooth and if it measures to be approximately 4 mm or longer, that indicates the onset of periodontal disease \[[5](https://academic.oup.com/dmfr/article/45/1/20150265/7263803)\].
 
 ```{r}
 #Creates a violin plot on the counted number of periodontal disease measurements relative to the participant's smoker status
@@ -279,7 +282,7 @@ From the violin plot for the count on periodontal disease measurements, it shows
 
 A similar case of distribution can be said for both smokers and non-smokers with the count of no periodontal disease being measured. For smokers, the violin shape is mirrored, more thicker near the bottom, and closer to 0, showing that the number of healthy teeth is diminished and periodontal disease has progressed to large number of teeth. The distribution for non-smokers is quite different with the distribution congregating near the top of the graph. There are some thickness moving towards the bottom, indicating periodontal disease may have been discovered.
 
-Lastly with participants who are current smokers, the number of cigarettes they use per day will be plotted on a scatterplot relative the percentage of detected periodontal disease.
+Lastly with participants who are current smokers, the number of cigarettes they use per day will be plotted on a scatter plot relative the percentage of detected periodontal disease.
 
 ```{r}
 #Periodontal-smoking data stored in new variable and filtered to contain only data on participants who are current smokers
@@ -316,7 +319,7 @@ peri.smoke<-lm(percent.peri.detected~smoker.status,
 summary(peri.smoke)
 ```
 
-According to the bivariate analysis, it shows that there is an association with a participant's smoker status in affecting the percentage of periodontal disease being detected with a p-value p\<2e-16. This indicates that the possibility of this association being due to change is very small and that participants who currently smoke do have an influence on causing periodontal disease.
+According to the bivariate analysis, it shows that there is an association with a participant's smoker status in affecting the percentage of periodontal disease being detected with a p-value p\<2e-16. This indicates that the possibility of this association being due to chance is very small and that participants who currently smoke do have an influence on causing periodontal disease.
 
 Moving from the bivariate analysis, multivariate analysis was also conducted with additional predictor variables added (age, gender, race, and education).
 
@@ -429,7 +432,7 @@ When creating the choropleth and leaflet maps to highlight the smoking prevalenc
 
 ## Conclusion and Future Direction
 
-Smoking could have profound effects on a person's health and the health of those around them. However, that alone can not fully show if it is one of the primary causes of peridontal disease. But with it being a treatable disease, the city of Philadelphia should have public health responses in place to tackle smoking/tobacco use and make efforts to help current smokers get the necessary treatments.
+Smoking could have profound effects on a person's health and the health of those around them. However, that alone can not fully show if it is one of the primary causes of periodontal disease. But with it being a treatable disease, the city of Philadelphia should have public health responses in place to tackle smoking/tobacco use and make efforts to help current smokers get the necessary treatments.
 
 A potential direction this project could works towards is mapping the locations of dental clinics and facilities throughout Philadelphia to compare with the smoking prevalence levels. Though no public dataset was found on the number of operating dental clinics and their location in Philadelphia, it would be beneficial to find where they are lacking. In turn, the city government and local leaders could make plans to address the problems of smoking and ensure proper care of the smoker's oral health for years to come.
 
@@ -439,9 +442,9 @@ Another potential direction would be to include the usage of smokeless cigarette
 
 \[1\] U.S. Food & Drug Administration (2024). How Tobacco Use Affects Oral Health. <https://www.fda.gov/tobacco-products/health-effects-tobacco-use/how-tobacco-use-affects-oral-health>
 
-\[2\] <https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html>
+\[2\] U.S. Center for Disease Control and Prevention. (2024). About Periodontal (Gum) Disease. <https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html>
 
-\[3\] <https://www.cdc.gov/tobacco/about/index.html> 
+\[3\] U.S. Center for Disease Control and Prevention. (2024). Cigarette Smoking. <https://www.cdc.gov/tobacco/about/index.html>
 
 \[4\] Philadelphia Department of Public Health (2025). Tobacco Product Trends in Philadelphia. <https://www.phila.gov/media/20250114150429/CHARTe9v2a_Tobacco-Trends.pdf>
 
