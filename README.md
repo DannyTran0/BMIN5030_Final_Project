@@ -6,6 +6,9 @@ The repository will contain the following important files:
 - Tran_BMIN5030_FinalProject_Fall26.qmd: 
 The main file containing the code for answering these aims
 
+- Tran_BMIN5030_FinalProject_Fall26.html: 
+File to see analysis outputs 
+
 - 500Cities_2014_CensusTractData.csv:
 Data file that contains various population health measurements, including smoking prevalence data from 2014 census tract
 
